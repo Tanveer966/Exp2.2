@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Product Filter</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: #fefefe;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .price {
+            color: #555;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Product Filter</h2>
+    <label>Sort by: </label>
+    <label>Filter by Category: </label>
+    <select id="categorySelect">
+        <option value="all">All</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothes">Clothes</option>
+    </select>
+
+    <br><br>
+
+    <label>Sort by: </label>
+    <select id="sortSelect">
+        <option value="default">Default</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+    </select>
+
+    <div id="productGrid" class="grid"></div>
+</div>
+
+<script>
+    const products = [
+        { name: "Laptop", price: 60000, category: "electronics" },
+        { name: "Mobile", price: 25000, category: "electronics" },
+        { name: "Headphones", price: 3000, category: "electronics" },
+        { name: "Smart Watch", price: 8000, category: "electronics" },
+        { name: "T-Shirt", price: 1200, category: "clothes" },
+        { name: "Jeans", price: 2200, category: "clothes" }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const sortSelect = document.getElementById("sortSelect");
+    const categorySelect = document.getElementById("categorySelect");
+
+    function displayProducts(list) {
+        grid.innerHTML = "";
+        list.forEach(product => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `<strong>${product.name}</strong><div class='price'>₹${product.price}</div>`;
+            grid.appendChild(card);
+        });
+    }
+
+    function applyFilters() {
+        let filtered = [...products];
+
+        if (categorySelect.value !== "all") {
+            filtered = filtered.filter(p => p.category === categorySelect.value);
+        }
+
+        if (sortSelect.value === "low") {
+            filtered.sort((a, b) => a.price - b.price);
+        } else if (sortSelect.value === "high") {
+            filtered.sort((a, b) => b.price - a.price);
+        }
+
+        displayProducts(filtered);
+    }
+
+    sortSelect.addEventListener("change", applyFilters);
+    categorySelect.addEventListener("change", applyFilters);
+
+    displayProducts(products);
+</script>
+
+</body>
+</html>
